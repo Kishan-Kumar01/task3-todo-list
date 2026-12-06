@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="A clean, responsive to-do list with local storage, priorities, due dates, and filters.">
+  <title>Taskflow — To-do list</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Taskflow home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>taskflow</span>
+      </a>
+      <span class="saved-indicator"><span class="saved-dot"></span> Saved on this device</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1 id="page-title">Make space for<br><span>what matters.</span></h1>
+      <p class="intro-copy">A little progress each day adds up to big results.</p>
+    </section>
+
+    <section class="todo-card" aria-label="Task manager">
+      <form id="task-form" class="composer">
+        <label class="sr-only" for="task-input">What needs to get done?</label>
+        <div class="input-wrap">
+          <span class="plus-icon" aria-hidden="true">＋</span>
+          <input id="task-input" name="task" type="text" maxlength="160"
+            placeholder="What needs to get done?" autocomplete="off" required>
+        </div>
+        <div class="composer-options">
+          <label class="sr-only" for="task-priority">Priority</label>
+          <select id="task-priority" aria-label="Task priority">
+            <option value="normal">No priority</option>
+            <option value="low">Low priority</option>
+            <option value="medium">Medium priority</option>
+            <option value="high">High priority</option>
+          </select>
+          <label class="date-control" for="task-date">
+            <span aria-hidden="true">▦</span>
+            <span class="date-label">Due date</span>
+            <input id="task-date" type="date" aria-label="Optional due date">
+          </label>
+          <button class="add-button" type="submit"><span>＋</span> Add task</button>
+        </div>
+      </form>
+
+      <div class="list-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
+          <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All <span id="all-count" class="tab-count">0</span></button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="active">Active</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="completed">Completed</button>
+        </div>
+        <span class="list-caption" id="list-caption">YOUR TASKS</span>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="Tasks" aria-live="polite"></ul>
+
+      <div id="empty-state" class="empty-state">
+        <div class="empty-illustration" aria-hidden="true"><span>✓</span></div>
+        <h2 id="empty-title">A fresh start.</h2>
+        <p id="empty-copy">Add your first task above and make today count.</p>
+      </div>
+
+      <footer class="list-footer">
+        <p id="remaining-count"><strong>0</strong> tasks left to do</p>
+        <button id="clear-completed" class="clear-button" type="button">Clear completed</button>
+      </footer>
+    </section>
+
+    <p class="privacy-note"><span aria-hidden="true">◈</span> Your tasks stay private and are saved locally in this browser.</p>
+    <footer class="page-footer">ONE THING AT A TIME. YOU'VE GOT THIS.</footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
